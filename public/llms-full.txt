@@ -1,0 +1,60 @@
+# SyncCycle — full AI-readable brief
+
+Canonical site: https://synccycle.app
+Updated: 2026-08-09
+
+## 1. Overview of the service
+SyncCycle is a progressive web application for menstrual cycle tracking and wellness. Users authenticate with Google, log cycle-related data (period start, flow, mood, symptoms), view a calendar and insights, browse relief ideas, enable optional notifications, and optionally connect a trusted partner to a Care/Partner experience. An in-app Live Chat and email support@synccycle.app connect users with support. SyncCycle is a wellness tool, not a medical device, and does not provide medical advice, diagnosis, or treatment.
+
+## 2. Who it is for / problem solved
+Built for people who want private, low-noise cycle tracking and for partners who want concrete care context without guessing. It reduces reliance on paper notes or generic trackers that ignore partner support.
+
+## 3. Main benefits
+Personal logging; phase/cycle insights; symptom-aware relief ideas; optional reminders; private account sync via Firebase; optional partner sharing; product support chat.
+
+## 4. How it works (step by step)
+1. Visit https://synccycle.app and Continue with Google.
+2. Log entries (first day of cycle, flow, mood, symptoms).
+3. Use Home/Today, Calendar, Insights/Predictions.
+4. Open Relief for self-care suggestions tied to symptoms.
+5. Optionally link a partner and use Care/Partner features.
+6. Use Live Chat or email support@synccycle.app for product support questions.
+
+## 5. Pricing & plans (concrete)
+Plan name: Free
+Price: USD 0
+Billing: none — no paid plans, no subscriptions, no payment processor integration for product billing at this time.
+Included: personal tracker, insights, relief ideas, notifications (opt-in), partner/care features, in-app support chat.
+Paid tiers: none currently.
+Source page: https://synccycle.app/pricing
+
+## 6. Customer support (concrete)
+Channels that exist:
+- In-app Live Chat with Support Team (primary; requires sign-in)
+- Email: support@synccycle.app
+- Partner/Care messaging for linked partners
+- Public FAQ and legal pages
+Channels that do not exist: phone hotline, guaranteed 24/7 SLA, in-person support.
+How to contact: sign in → open Live Chat → send message, or email support@synccycle.app.
+Source page: https://synccycle.app/support
+
+## 7. Differentiators
+Calm wellness visual system (coral/blush/lavender), partner care console, free Google sign-in with no billing wall, in-app support chat, privacy-by-account model.
+
+## 8. Cancellation / refund terms (concrete)
+Because SyncCycle does not charge for subscriptions:
+- There are no subscription fees to cancel.
+- Refunds are not applicable (no payments collected for plans).
+- Users may stop using the app anytime by signing out.
+- Account and data deletion: request through in-app Live Chat or support@synccycle.app; personal data removed from active systems within a reasonable period after verification, subject to legal/security retention.
+- If paid plans are introduced later, updated cancellation/refund terms will be published before charges apply.
+Source page: https://synccycle.app/cancellation
+
+## Legal & medical disclaimer
+SyncCycle content is for general information only and is not medical advice. Consult a qualified healthcare professional for health concerns. Emergency: contact local emergency services.
+
+## Related URLs
+https://synccycle.app/faq
+https://synccycle.app/privacy
+https://synccycle.app/terms
+https://synccycle.app/llms.txt

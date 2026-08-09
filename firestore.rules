@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    function preservesAdminFields() {
+      return !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['isAdmin', 'chatAccess']);
+    }
+
+    function createWithoutPrivilegeEscalation() {
+      return (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false)
+        && (!('chatAccess' in request.resource.data) || request.resource.data.chatAccess == false);
+    }
+
+    // Own profile; admins can read all for care. isAdmin/chatAccess admin-only.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && createWithoutPrivilegeEscalation();
+      allow update: if isAdmin()
+        || (isOwner(userId) && preservesAdminFields());
+      allow delete: if isAdmin();
+    }
+
+    // Cycle logs — owner R/W; admins read for care
+    match /periodEntries/{entryId} {
+      allow read: if isSignedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // Per-user notification prefs doc
+    match /notificationSettings/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Connections list owned by userId field / doc id
+    match /connections/{docId} {
+      allow read: if isSignedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // Partner / admin care profile — admins only
+    match /adminProfile/{userId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

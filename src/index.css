@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * SyncCycle — calm editorial health system
+ * Warm ivory · charcoal · muted coral · blush · lavender
+ */
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 220 14% 16%;
+    --surface: 34 28% 94%;
+    --surface-strong: 32 22% 90%;
+    --card: 40 40% 99%;
+    --card-foreground: 220 14% 16%;
+    --popover: 40 40% 99%;
+    --popover-foreground: 220 14% 16%;
+
+    --primary: 8 62% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 34 28% 94%;
+    --secondary-foreground: 220 14% 20%;
+    --muted: 34 20% 92%;
+    --muted-foreground: 220 8% 42%;
+    --accent: 8 50% 92%;
+    --accent-foreground: 220 14% 18%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 16% 88%;
+    --hairline: 30 16% 88%;
+    --input: 30 16% 88%;
+    --ring: 8 62% 58%;
+    --radius: 1.25rem;
+
+    --coral: 8 62% 58%;
+    --coral-soft: 12 55% 94%;
+    --blush: 350 40% 95%;
+    --lavender: 265 28% 62%;
+    --lavender-soft: 265 30% 94%;
+    --peach: 22 55% 68%;
+    --peach-soft: 28 45% 93%;
+    --cream: 36 40% 96%;
+    --ivory: 36 33% 97%;
+    --charcoal: 220 14% 16%;
+
+    --phase-menstrual: 8 62% 58%;
+    --phase-follicular: 155 28% 48%;
+    --phase-ovulation: 265 28% 58%;
+    --phase-luteal: 22 50% 58%;
+    --phase-pms: 330 28% 58%;
+
+    --nav: 220 14% 16%;
+    --nav-foreground: 40 40% 98%;
+
+    --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --shadow-card: 0 10px 28px -14px hsl(220 20% 30% / 0.14);
+    --shadow-float: 0 18px 40px -18px hsl(220 20% 20% / 0.28);
+  }
+
+  .dark {
+    --background: 220 14% 9%;
+    --foreground: 36 20% 96%;
+    --surface: 220 12% 13%;
+    --surface-strong: 220 12% 17%;
+    --card: 220 12% 12%;
+    --card-foreground: 36 20% 96%;
+    --popover: 220 12% 12%;
+    --popover-foreground: 36 20% 96%;
+    --primary: 8 58% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 36 20% 96%;
+    --muted: 220 12% 18%;
+    --muted-foreground: 36 12% 70%;
+    --accent: 8 30% 20%;
+    --accent-foreground: 36 20% 96%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 22%;
+    --hairline: 220 10% 22%;
+    --input: 220 10% 24%;
+    --ring: 8 58% 62%;
+    --coral: 8 58% 62%;
+    --coral-soft: 8 30% 18%;
+    --blush: 350 18% 16%;
+    --lavender: 265 26% 68%;
+    --lavender-soft: 265 22% 18%;
+    --peach: 22 40% 58%;
+    --peach-soft: 22 22% 16%;
+    --cream: 220 12% 12%;
+    --ivory: 220 14% 9%;
+    --charcoal: 220 12% 14%;
+    --phase-menstrual: 8 58% 62%;
+    --phase-follicular: 155 26% 50%;
+    --phase-ovulation: 265 26% 64%;
+    --phase-luteal: 22 40% 55%;
+    --phase-pms: 330 26% 60%;
+    --nav: 220 14% 10%;
+    --nav-foreground: 40 40% 98%;
+    --shadow-card: 0 10px 28px -14px hsl(0 0% 0% / 0.45);
+    --shadow-float: 0 18px 40px -18px hsl(0 0% 0% / 0.55);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: hidden;
+    max-width: 100%;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prefer dynamic viewport in mobile browser chrome / installed PWA */
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.015em;
+    overflow-x: hidden;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse 70% 45% at 8% -8%, hsl(var(--coral) / 0.08), transparent 55%),
+      radial-gradient(ellipse 55% 35% at 100% 0%, hsl(var(--lavender) / 0.07), transparent 50%),
+      radial-gradient(ellipse 45% 28% at 50% 100%, hsl(var(--blush) / 0.35), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  #root {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: hsl(var(--coral) / 0.22);
+  }
+
+  h1, h2, h3 {
+    font-family: theme('fontFamily.display');
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer utilities {
+  /* Notch / home-indicator insets for standalone PWA (additive to base pad) */
+  .safe-top {
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .display {
+    font-family: theme('fontFamily.display');
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+    font-weight: 700;
+    font-family: theme('fontFamily.sans');
+  }
+
+  .quiet-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px hsl(var(--coral) / 0.3);
+  }
+
+  .rise {
+    animation: rise 0.45s var(--ease-quiet) both;
+  }
+
+  .fade-quiet {
+    animation: fade-in-quiet 0.35s var(--ease-quiet) both;
+  }
+
+  .ease-quiet {
+    transition-timing-function: var(--ease-quiet);
+  }
+
+  .soft-card {
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border) / 0.85);
+    overflow: hidden;
+  }
+
+  .hero-wash {
+    background:
+      linear-gradient(165deg, hsl(var(--coral-soft)) 0%, hsl(var(--blush)) 48%, hsl(var(--lavender-soft)) 100%);
+    color: hsl(var(--foreground));
+  }
+
+  .dark .hero-wash {
+    background:
+      linear-gradient(165deg, hsl(var(--coral-soft)) 0%, hsl(var(--blush)) 50%, hsl(var(--lavender-soft)) 100%);
+  }
+
+  .btn-coral {
+    @apply inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300;
+    box-shadow: 0 10px 22px -12px hsl(var(--coral) / 0.55);
+  }
+  .btn-coral:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+  .btn-coral:active {
+    transform: scale(0.98);
+  }
+
+  /* Organic mode wipe — coral/blush cover from toggle origin */
+  .mode-wipe-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at var(--wipe-x, 50%) var(--wipe-y, 12%),
+        hsl(var(--coral)) 0%,
+        hsl(var(--coral) / 0.92) 28%,
+        hsl(var(--blush)) 55%,
+        hsl(var(--lavender-soft)) 78%,
+        transparent 100%
+      );
+    opacity: 0;
+    transform: scale(0.15);
+    transform-origin: var(--wipe-x, 50%) var(--wipe-y, 12%);
+    will-change: transform, opacity;
+  }
+
+  .mode-wipe-layer.is-expanding {
+    animation: mode-wipe-expand 780ms var(--ease-quiet) forwards;
+  }
+
+  .mode-wipe-layer.is-contracting {
+    animation: mode-wipe-contract 720ms var(--ease-quiet) forwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in-quiet {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ring-draw {
+  from { stroke-dashoffset: 1000; }
+}
+
+@keyframes mode-wipe-expand {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.12);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes mode-wipe-contract {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.12);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise,
+  .fade-quiet {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .mode-wipe-layer.is-expanding,
+  .mode-wipe-layer.is-contracting {
+    animation-duration: 220ms !important;
+  }
+
+  .btn-coral:hover {
+    transform: none;
+  }
+}

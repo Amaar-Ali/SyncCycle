@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI / LLM answerability
+# https://synccycle.app/llms.txt
+# https://synccycle.app/llms-full.txt
+
+Sitemap: https://synccycle.app/llms.txt
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

@@ -1,0 +1,221 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SyncCycle design system.
+ * Warm ivory / stone / near-black foundation with a single muted berry accent.
+ * Typography: Fraunces (editorial display) + Manrope (UI).
+ */
+
+@theme inline {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 18px);
+  --radius-4xl: calc(var(--radius) + 26px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-phase-menstrual: var(--phase-menstrual);
+  --color-phase-follicular: var(--phase-follicular);
+  --color-phase-ovulation: var(--phase-ovulation);
+  --color-phase-luteal: var(--phase-luteal);
+  --color-phase-pms: var(--phase-pms);
+
+  --color-chart-1: var(--phase-menstrual);
+  --color-chart-2: var(--phase-follicular);
+  --color-chart-3: var(--phase-ovulation);
+  --color-chart-4: var(--phase-luteal);
+  --color-chart-5: var(--phase-pms);
+
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--surface-strong);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--hairline);
+  --color-sidebar-ring: var(--ring);
+
+  --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(0.978 0.008 85);
+  --foreground: oklch(0.205 0.012 40);
+  --surface: oklch(0.958 0.01 82);
+  --surface-strong: oklch(0.932 0.012 78);
+
+  --card: oklch(0.99 0.006 85);
+  --card-foreground: oklch(0.205 0.012 40);
+  --popover: oklch(0.99 0.006 85);
+  --popover-foreground: oklch(0.205 0.012 40);
+
+  --primary: oklch(0.42 0.09 8);
+  --primary-foreground: oklch(0.98 0.008 85);
+  --secondary: oklch(0.94 0.011 80);
+  --secondary-foreground: oklch(0.28 0.014 40);
+  --muted: oklch(0.945 0.01 82);
+  --muted-foreground: oklch(0.52 0.015 55);
+  --accent: oklch(0.52 0.11 5);
+  --accent-foreground: oklch(0.98 0.008 85);
+  --destructive: oklch(0.5 0.14 27);
+  --destructive-foreground: oklch(0.98 0.008 85);
+
+  --border: oklch(0.885 0.012 78);
+  --hairline: oklch(0.885 0.012 78);
+  --input: oklch(0.885 0.012 78);
+  --ring: oklch(0.52 0.11 5);
+
+  --phase-menstrual: oklch(0.53 0.11 8);
+  --phase-follicular: oklch(0.66 0.05 150);
+  --phase-ovulation: oklch(0.64 0.09 60);
+  --phase-luteal: oklch(0.55 0.06 300);
+  --phase-pms: oklch(0.6 0.07 30);
+}
+
+.dark {
+  --background: oklch(0.185 0.008 45);
+  --foreground: oklch(0.945 0.008 85);
+  --surface: oklch(0.225 0.009 45);
+  --surface-strong: oklch(0.27 0.01 45);
+  --card: oklch(0.225 0.009 45);
+  --card-foreground: oklch(0.945 0.008 85);
+  --popover: oklch(0.225 0.009 45);
+  --popover-foreground: oklch(0.945 0.008 85);
+  --primary: oklch(0.72 0.1 8);
+  --primary-foreground: oklch(0.18 0.008 45);
+  --secondary: oklch(0.27 0.01 45);
+  --secondary-foreground: oklch(0.945 0.008 85);
+  --muted: oklch(0.27 0.01 45);
+  --muted-foreground: oklch(0.68 0.012 60);
+  --accent: oklch(0.7 0.1 8);
+  --accent-foreground: oklch(0.18 0.008 45);
+  --destructive: oklch(0.62 0.16 27);
+  --destructive-foreground: oklch(0.98 0.008 85);
+  --border: oklch(1 0 0 / 12%);
+  --hairline: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.7 0.1 8);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.011em;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+@utility hairline {
+  border-top: 1px solid var(--hairline);
+}
+
+@utility quiet-ring {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+}
+
+@utility rise {
+  animation: rise 0.5s var(--ease-quiet) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in-quiet {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility fade-quiet {
+  animation: fade-in-quiet 0.4s var(--ease-quiet) both;
+}

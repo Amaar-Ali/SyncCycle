@@ -1,0 +1,37 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "userChatAccess": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('userAdmin').child(auth.uid).val() === true)",
+        ".write": "auth != null && root.child('userAdmin').child(auth.uid).val() === true"
+      }
+    },
+
+    "userAdmin": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('userAdmin').child(auth.uid).val() === true)",
+        ".write": false
+      }
+    },
+
+    "chats": {
+      "$chatId": {
+        ".read": "auth != null && (root.child('userChatAccess').child(auth.uid).val() === true || root.child('userAdmin').child(auth.uid).val() === true)",
+        ".write": "auth != null && (root.child('userChatAccess').child(auth.uid).val() === true || root.child('userAdmin').child(auth.uid).val() === true)",
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && (root.child('userChatAccess').child(auth.uid).val() === true || root.child('userAdmin').child(auth.uid).val() === true) && (newData.exists() || data.child('senderId').val() === auth.uid || root.child('userAdmin').child(auth.uid).val() === true)"
+          }
+        }
+      }
+    },
+
+    "chatSessions": {
+      ".read": "auth != null && root.child('userAdmin').child(auth.uid).val() === true",
+      ".write": "auth != null && (root.child('userChatAccess').child(auth.uid).val() === true || root.child('userAdmin').child(auth.uid).val() === true)"
+    }
+  }
+}

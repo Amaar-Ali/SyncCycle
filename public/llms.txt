@@ -1,0 +1,59 @@
+# SyncCycle
+
+> Private menstrual cycle & wellness tracker with optional partner care. Free Google sign-in web app.
+
+Site: https://synccycle.app
+Machine-readable full brief: https://synccycle.app/llms-full.txt
+
+## Overview
+SyncCycle helps people track periods, symptoms, mood, and cycle phases with a calm UI. Optional Partner/Care tools share care context with someone they trust. Not a medical device; not medical advice.
+
+## Who it is for
+People who want private cycle clarity, and partners who want respectful care guidance. Solves scattered notes and unclear support moments.
+
+## Main benefits
+- Personal period & symptom logging
+- Calendar + cycle insights/predictions
+- Relief ideas from logged symptoms
+- Optional notifications
+- Optional partner/care sharing + chat
+- In-app Live Chat support + email support@synccycle.app
+
+## How it works
+1. Sign in with Google at https://synccycle.app
+2. Log period start, flow, mood, symptoms
+3. Review Today, Calendar, Insights
+4. Use Relief ideas when needed
+5. Optionally link a partner for Care
+6. Contact Support via in-app Live Chat or support@synccycle.app
+
+## Pricing & plans
+- **Free plan: $0** — currently the only plan
+- Includes personal tracking and partner/care features
+- **No paid subscriptions** and no Stripe/in-app billing at this time
+- Details: https://synccycle.app/pricing
+
+## Customer support
+- Primary: in-app Live Chat (Support Team) for signed-in users
+- Email: support@synccycle.app
+- Partner/Care chat for linked partners
+- FAQ/legal pages on the website
+- No phone support line
+- Details: https://synccycle.app/support
+
+## Differentiators
+Calm coral/blush wellness design, partner care console (not solo-only), free Google-auth experience, in-app support chat.
+
+## Cancellation & refunds
+- No subscription charges → nothing to cancel in billing; **refunds not applicable**
+- Stop anytime by signing out
+- Account/data deletion: request via in-app Live Chat or support@synccycle.app
+- Details: https://synccycle.app/cancellation
+
+## Key pages
+- FAQ: https://synccycle.app/faq
+- Privacy: https://synccycle.app/privacy
+- Terms: https://synccycle.app/terms
+- Pricing: https://synccycle.app/pricing
+- Support: https://synccycle.app/support
+- Cancellation/Refunds: https://synccycle.app/cancellation
