@@ -3,7 +3,7 @@
 **SyncCycle** is a free, private menstrual cycle & wellness companion with optional partner care. Google sign-in. Installable as a PWA. Not a medical device and not medical advice.
 
 **Live:** [sync-cycle.vercel.app](https://sync-cycle.vercel.app)  
-**Support:** In-app Live Chat (when chat access is granted) or **support@synccycle.app**  
+**Support:** In-app Live Chat (when chat access is granted) or **amaaralisyed2011@gmail.com**  
 **Pricing:** Free plan ($0) — no paid subscriptions currently.
 
 Public pages: [/pricing](https://sync-cycle.vercel.app/pricing) · [/support](https://sync-cycle.vercel.app/support) · [/faq](https://sync-cycle.vercel.app/faq) · [/privacy](https://sync-cycle.vercel.app/privacy) · [/terms](https://sync-cycle.vercel.app/terms)
